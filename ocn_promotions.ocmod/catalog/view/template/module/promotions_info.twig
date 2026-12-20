@@ -1,0 +1,37 @@
+{{ header }}
+<div class="container" id="ocn-promotion">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item align-items-center">
+        {% if not loop.first %}<span class="breadcrumb-divider" aria-hidden="true"></span>{% endif %}
+        <a class="breadcrumb-link{% if loop.last %} active{% endif %}" href="{{ breadcrumb.href }}"{% if loop.last %} aria-current="page"{% endif %}>{% if loop.first %}{{ breadcrumb.text }}{% else %}{{ breadcrumb.text|e }}{% endif %}</a>
+      </li>
+    {% endfor %}
+  </ul>
+  <div class="row">
+    {{ column_left }}
+    <div class="col" id="content">
+      {{ content_top }}
+      <div class="ocnp">
+        <section class="ocnp-hero">
+          {% include 'extension/ocn_promotions/catalog/view/template/module/promotions_banner.twig' with {page: true} %}
+        </section>
+        <div class="ocnp-products">
+          <h2>{{ text_products|e }} <span>{{ products|length }}</span></h2>
+          {% if terms and terms|length > 180 %}
+            <details class="ocnp-terms">
+              <summary>{{ text_terms|e }}</summary>
+              <p>{{ terms|e }}</p>
+            </details>
+          {% endif %}
+        </div>
+        <div class="ocnp-grid">
+          {% for product in products %}<div class="ocnp-item">{{ product }}</div>{% endfor %}
+        </div>
+      </div>
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+{{ footer }}

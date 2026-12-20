@@ -1,0 +1,27 @@
+{
+  "name": "OCN: Promotions",
+  "description": "Акции магазина с условиями, сроками и товарами по действующим специальным ценам OpenCart.",
+  "code": "ocn_promotions",
+  "version": "1.0.0-beta.1",
+  "author": "OCN",
+  "link": "",
+  "compatibility": {
+    "opencart_min": "4.1.0.4",
+    "opencart_tested": [
+      "4.1.0.4"
+    ],
+    "php_min": "8.1"
+  },
+  "ocn": {
+    "release": {
+      "repository": "ruOpenCart/ocn-promotions",
+      "asset": "ocn_promotions.ocmod.zip"
+    },
+    "menu": {
+      "route": "extension/ocn_promotions/module/promotions",
+      "module": "ocn_promotions.promotions",
+      "icon": "fa-solid fa-tags",
+      "sort_order": 65
+    }
+  }
+}

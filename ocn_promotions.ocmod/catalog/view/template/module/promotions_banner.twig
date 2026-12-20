@@ -1,0 +1,23 @@
+<div class="ocnp-copy">
+  <div class="ocnp-meta">
+    <span class="ocnp-badge">{{ (text_discount ?: text_promotions)|e }}</span>
+    {% if date_start or date_end %}
+      <span class="ocnp-dates">
+        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+        {% if date_start and date_end %}{{ date_start|e }} – {{ date_end|e }}{% elseif date_start %}{{ text_from|e }} {{ date_start|e }}{% else %}{{ text_until|e }} {{ date_end|e }}{% endif %}
+      </span>
+    {% endif %}
+  </div>
+  {% if page %}
+    <h1 class="ocnp-title">{{ title|e }}</h1>
+    {% if terms and terms|length <= 180 %}<p class="ocnp-intro">{{ terms|e }}</p>{% endif %}
+  {% else %}
+    <h2 class="ocnp-title">{{ title|e }}</h2>
+    <span class="ocnp-action">{{ text_view|e }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+  {% endif %}
+</div>
+{% if image %}
+  <img class="ocnp-art ocnp-custom" src="{{ image|e }}" alt=""/>
+{% else %}
+  <span class="ocnp-art ocnp-ticket" aria-hidden="true"></span>
+{% endif %}

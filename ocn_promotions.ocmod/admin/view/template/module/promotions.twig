@@ -1,0 +1,133 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for item in breadcrumbs %}<li class="breadcrumb-item"><a href="{{ item.href }}">{{ item.text }}</a></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid" id="promotions-editor">
+    <form id="form-module" action="{{ save }}" method="post" novalidate data-autocomplete="{{ autocomplete }}" data-request="{{ error_request }}" data-discard="{{ text_discard }}" data-loading="{{ text_loading }}" data-empty="{{ text_empty }}" data-limit="{{ error_products }}">
+      <input type="hidden" name="module_id" value="{{ module_id }}"/>
+      <div class="promo-toolbar">
+        {% if can_modify %}
+          <label class="form-check form-switch m-0 me-auto">
+            <input type="hidden" name="status" value="0"/>
+            <input class="form-check-input" role="switch" type="checkbox" name="status" value="1" id="input-status"{% if status %} checked{% endif %}/>
+            {{ entry_status }}
+          </label>
+          <span class="text-warning" data-unsaved hidden>{{ text_unsaved }}</span>
+          <button type="button" class="btn btn-light" data-settings-reset data-confirm="{{ text_settings_reset|escape('html_attr') }}"><i class="fa-solid fa-rotate-left"></i> {{ button_settings_reset }}</button>
+        {% endif %}
+        <a class="btn btn-light" data-cancel href="{{ back }}"><i class="fa-solid fa-arrow-left"></i> {{ button_editor_back }}</a>
+        {% if can_modify %}
+          <button type="submit" class="btn btn-outline-primary" form="form-module"><i class="fa-solid fa-floppy-disk"></i> {{ button_save }}</button>
+          <button type="submit" class="btn btn-primary" form="form-module" name="close" value="1"><i class="fa-solid fa-check"></i> {{ button_save_close }}</button>
+        {% endif %}
+      </div>
+      {% if saved %}<div class="alert alert-success" role="status">{{ text_success }}</div>{% endif %}
+      <div class="alert alert-danger" data-message role="alert" tabindex="-1" hidden></div>
+      <div class="card">
+        <div class="card-header p-0">
+          <ul class="nav nav-tabs mb-0 border-0" role="tablist" aria-label="{{ text_edit }}">
+            {% set tabs = {general: tab_general, products: tab_products} %}
+            {% if can_modify %}{% set tabs = tabs|merge({settings_history: tab_settings_history, settings_backups: tab_settings_backups}) %}{% endif %}
+            {% for key, label in tabs|merge({version: tab_version}) %}
+              <li class="nav-item" role="presentation">
+                <button type="button" id="promo-tab-{{ key }}" class="nav-link{% if loop.first %} active{% endif %}" data-bs-toggle="tab" data-bs-target="#promo-{{ key }}" aria-controls="promo-{{ key }}" role="tab">{{ label }}{% if key == 'products' %} <span class="badge bg-secondary" data-count>{{ product_ids|length }}</span>{% endif %}</button>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="card-body tab-content">
+          <section class="tab-pane active" id="promo-general" role="tabpanel" aria-labelledby="promo-tab-general">
+            <fieldset class="promo-grid"{% if not can_modify %} disabled{% endif %}>
+              <div class="promo-stack">
+                <div class="promo-pair">
+                  <label>{{ entry_name }}<input class="form-control" id="input-name" name="name" value="{{ name }}" required minlength="3" maxlength="64"/></label>
+                  <label>{{ entry_store }}
+                    <select class="form-select" name="store_id">
+                      {% for store in stores %}<option value="{{ store.store_id }}"{% if store.store_id == store_id %} selected{% endif %}>{{ store.name }}</option>{% endfor %}
+                    </select>
+                  </label>
+                </div>
+                <div>
+                  <h2>{{ text_content }}</h2>
+                  <p class="form-text">{{ text_description }}</p>
+                  {% for language in languages %}
+                    {% set id = language.language_id %}
+                    <div class="promo-language">
+                      <h3>{{ language.name }}</h3>
+                      <label>{{ entry_title }}<input class="form-control" name="description[{{ id }}][title]" maxlength="120" value="{{ description[id].title }}"/></label>
+                      <label>{{ entry_terms }}<textarea class="form-control" name="description[{{ id }}][terms]" rows="5" maxlength="5000">{{ description[id].terms }}</textarea></label>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="promo-stack">
+                <div class="promo-box">
+                  <h2>{{ text_schedule }}</h2>
+                  <div class="promo-pair">
+                    <label>{{ entry_start }}<input class="form-control" type="date" name="date_start" value="{{ date_start }}"/></label>
+                    <label>{{ entry_end }}<input class="form-control" type="date" name="date_end" value="{{ date_end }}"/></label>
+                  </div>
+                  <div class="form-text">{{ text_period }}</div>
+                </div>
+                <div class="promo-box">
+                  <h2>{{ text_image }}</h2>
+                  <img id="promo-thumb" class="img-thumbnail" src="{{ thumb }}" data-oc-placeholder="{{ placeholder }}" width="240" height="135" alt=""/>
+                  <input type="hidden" name="image" id="promo-image" value="{{ image|e }}"/>
+                  <div class="d-flex gap-2 my-2">
+                    <button type="button" class="btn btn-outline-primary" data-oc-toggle="image" data-oc-target="#promo-image" data-oc-thumb="#promo-thumb"><i class="fa-regular fa-image"></i> {{ button_choose }}</button>
+                    <button type="button" class="btn btn-light" data-oc-toggle="clear" data-oc-target="#promo-image" data-oc-thumb="#promo-thumb">{{ button_remove }}</button>
+                  </div>
+                  <div class="form-text">{{ text_image_help }}</div>
+                </div>
+                {% if info %}
+                  <div class="promo-box">
+                    <a href="{{ info|e }}" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer" data-info><i class="fa-solid fa-arrow-up-right-from-square"></i> {{ button_info }}</a>
+                    <div class="form-text">{{ text_info }}</div>
+                  </div>
+                {% endif %}
+              </div>
+            </fieldset>
+          </section>
+          <section class="tab-pane" id="promo-products" role="tabpanel" aria-labelledby="promo-tab-products">
+            <fieldset class="promo-products"{% if not can_modify %} disabled{% endif %}>
+              <label>{{ entry_product }}<input type="search" class="form-control" placeholder="{{ text_search }}" data-search autocomplete="off" aria-controls="promo-results"/></label>
+              <div class="list-group" id="promo-results" aria-live="polite"></div>
+              <p class="form-text">{{ text_products }}</p>
+              <ol data-products>
+                {% for id in product_ids %}
+                  <li data-product>
+                    <input type="hidden" name="product_ids[]" value="{{ id }}"/>
+                    <span data-name>{{ products[id].name|default(text_missing) }}</span><small>#{{ id }} {{ products[id].model }}</small>
+                  </li>
+                {% endfor %}
+              </ol>
+              <template data-tools>
+                <div class="btn-group">
+                  {% for key, item in {up: [button_up,'arrow-up'], down: [button_down,'arrow-down'], remove: [button_remove,'trash-can']} %}
+                    <button type="button" class="btn btn-light" data-action="{{ key }}" title="{{ item[0] }}" aria-label="{{ item[0] }}"><i aria-hidden="true" class="fa-solid fa-{{ item[1] }}"></i></button>
+                  {% endfor %}
+                </div>
+              </template>
+            </fieldset>
+          </section>
+          {% if can_modify %}
+            <section class="tab-pane" id="promo-settings_history" role="tabpanel" aria-labelledby="promo-tab-settings_history" data-settings-history data-kind="promotions" data-url="{{ history_url }}" data-id="{{ module_id ?: '' }}" data-labels="{{ history_labels|escape('html_attr') }}" hidden></section>
+            <section class="tab-pane" id="promo-settings_backups" role="tabpanel" aria-labelledby="promo-tab-settings_backups" data-settings-backups hidden></section>
+          {% endif %}
+          <section class="tab-pane" id="promo-version" role="tabpanel" aria-labelledby="promo-tab-version">{{ version_panel }}</section>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% if can_modify %}
+<script src="../extension/ocn_promotions/admin/view/javascript/kit/settings-history.js?v={{ history_revision }}" defer></script>
+<script src="../extension/ocn_promotions/admin/view/javascript/promotions.js?v={{ editor_revision }}" defer></script>
+{% endif %}
+{{ footer }}

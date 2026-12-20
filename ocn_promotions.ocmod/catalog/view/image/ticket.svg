@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 264" fill="none">
+  <defs>
+    <linearGradient id="paper" x2=".9" y2="1">
+      <stop stop-color="#fffab1"/><stop offset=".56" stop-color="#ffe76f"/><stop offset="1" stop-color="#ffc647"/>
+    </linearGradient>
+    <linearGradient id="second" x1="0" x2="1" y2="1">
+      <stop stop-color="#5df3e6"/><stop offset="1" stop-color="#24a8ed"/>
+    </linearGradient>
+    <path id="ticket" d="M16 0H182a9 9 0 0 0 18 0h40a16 16 0 0 1 16 16v42a17 17 0 0 0 0 34v42a16 16 0 0 1-16 16h-40a9 9 0 0 0-18 0H16a16 16 0 0 1-16-16V92a17 17 0 0 0 0-34V16A16 16 0 0 1 16 0Z"/>
+    <path id="star" d="M0-22Q2-2 20 0 2 2 0 22-2 2-20 0-2-2 0-22" fill="#fff"/>
+  </defs>
+  <g transform="translate(135 26) rotate(12)">
+    <use href="#ticket" y="6" fill="#16419e"/><use href="#ticket" fill="url(#second)"/>
+    <path d="M191 15v120" stroke="#1448b3" stroke-width="3" stroke-dasharray="5 6"/>
+  </g>
+  <g transform="translate(66 94) rotate(-14)">
+    <use href="#ticket" y="12" fill="#25144d" opacity=".3"/>
+    <use href="#ticket" y="6" fill="#f69a32"/>
+    <use href="#ticket" fill="url(#paper)" stroke="#fff6a5" stroke-width="1.5"/>
+    <path d="M191 15v120" stroke="#c38620" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M210 29h29m-29 6h29m-29 10h29m-29 4h29m-29 8h29m-29 8h29m-29 12h29m-29 5h29m-29 10h29m-29 8h29m-29 11h29m-29 9h29" stroke="#261858" stroke-width="2.5"/>
+    <path d="M210 39h29m-29 30h29m-29 18h29m-29 19h29m-29 9h29" stroke="#261858" stroke-width="5"/>
+    <g stroke="#27196a" stroke-width="14" stroke-linecap="round">
+      <path d="M64 116 132 34"/><circle cx="72" cy="47" r="16"/><circle cx="125" cy="103" r="16"/>
+    </g>
+  </g>
+  <use href="#star" x="76" y="43"/><use href="#star" x="396" y="139"/>
+  <use href="#star" transform="translate(324 227) scale(.6)"/>
+  <path d="m30 153 18-4m-13-21 13 5m244-99 10-18m8 23 14-11" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

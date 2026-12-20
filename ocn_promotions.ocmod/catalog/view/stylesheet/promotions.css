@@ -1,0 +1,163 @@
+/* The campaign can also be placed in a narrow layout column. */
+.ocnp {
+  container-type: inline-size;
+  margin-block: 1rem 2rem;
+  font: inherit;
+}
+#ocn-promotion #content { min-width: 0; }
+.ocnp .ocnp-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(210px, 22cqi, 310px);
+  padding: clamp(22px, 3.7cqi, 56px);
+  border-radius: clamp(16px, 2cqi, 28px);
+  background: radial-gradient(ellipse at 80% 130%, #9b61ff, transparent 57%),
+    linear-gradient(118deg, #221362, #4628b5 57%, #5139de);
+  color: #fff;
+  overflow: hidden;
+  text-decoration: none;
+}
+.ocnp-hero::before, .ocnp-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -5%;
+  width: 56%;
+  aspect-ratio: 1;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  box-shadow: 0 0 0 36px #fff1, 0 0 0 78px #ffffff08;
+  pointer-events: none;
+}
+.ocnp-hero::after { right: 5%; width: 36%; }
+.ocnp-copy { width: 62%; overflow-wrap: anywhere; }
+.ocnp .ocnp-title {
+  margin: clamp(14px, 1.5cqi, 23px) 0 0;
+  color: inherit;
+  font-size: clamp(28px, 4.35cqi, 64px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+.ocnp-meta, .ocnp-dates, .ocnp-action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  line-height: 1.35;
+  font-size: clamp(14px, 1.35cqi, 17px);
+}
+.ocnp-meta { column-gap: 20px; font-weight: 550; }
+.ocnp-badge {
+  padding: .42em .88em;
+  border-radius: 50px;
+  background: #ffe777;
+  color: #291865;
+  font-weight: 750;
+}
+.ocnp .ocnp-intro {
+  color: #f0edff;
+  margin: 14px 0 0;
+  font-size: clamp(15px, 1.55cqi, 20px);
+  line-height: 1.45;
+  max-width: 54ch;
+  white-space: pre-line;
+}
+.ocnp-action {
+  margin-top: 22px;
+  width: fit-content;
+  min-height: 44px;
+  padding: .72em 1.18em;
+  border-radius: 12px;
+  background: white;
+  color: #342281;
+  font-weight: 650;
+}
+.ocnp-link:hover .ocnp-action { background: #ffe777; }
+.ocnp-link:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+.ocnp-art {
+  position: absolute;
+  inset-inline-end: 1.5%;
+  width: 37%;
+  height: 98%;
+  top: 1%;
+  pointer-events: none;
+}
+.ocnp-ticket { background: url("../image/ticket.svg") center / contain no-repeat; }
+.ocnp-custom {
+  height: 82%;
+  top: 9%;
+  width: 33%;
+  inset-inline-end: 3%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.ocnp-products {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(24px, 3cqi, 40px) 0 18px;
+}
+.ocnp-products h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.3cqi, 32px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: inherit;
+}
+.ocnp-products h2 span {
+  display: inline-block;
+  vertical-align: .12em;
+  line-height: 1.3;
+  font-size: .68em;
+  padding: .08em .5em;
+  border-radius: 2em;
+  background: #8574c92b;
+}
+.ocnp-terms { min-width: 0; margin-inline-start: auto; font-size: 16px; }
+.ocnp-terms[open] { width: 100%; }
+.ocnp-terms summary { cursor: pointer; padding: .5em 0; font-weight: 600; }
+.ocnp-terms p { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.6; }
+.ocnp-grid {
+  display: grid;
+  gap: clamp(12px, 1.7cqi, 24px);
+  grid-template-columns: repeat(4, minmax(0,1fr));
+}
+.ocnp-item { min-width: 0; }
+.ocnp-item .product-thumb { height: 100%; display: flex; flex-direction: column; margin: 0; }
+.ocnp-item .product-thumb .content { display: flex; flex: 1; flex-direction: column; }
+.ocnp-item .product-thumb .description { flex: 1; }
+.ocnp-item .product-thumb .image img { max-width: 100%; height: auto; }
+@container (width < 970px) {
+  .ocnp-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@container (width < 700px) {
+  .ocnp-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ocnp-meta { flex-direction: column; align-items: start; }
+  .ocnp-copy { width: 67%; }
+  .ocnp-art { width: 32%; }
+}
+@container (width < 500px) {
+  .ocnp .ocnp-hero { padding: 20px; }
+  .ocnp-copy { width: 100%; }
+  .ocnp-art { top: 3px; right: 2px; height: 86px; width: 32%; }
+  .ocnp-custom { top: 12px; right: 12px; height: 66px; width: 26%; border-radius: 9px; }
+  .ocnp-meta { max-width: 71%; min-height: 60px; justify-content: center; }
+  .ocnp-dates { font-size: 12px; gap: 5px; }
+  .ocnp .ocnp-title { margin-top: 16px; }
+  .ocnp-hero::before, .ocnp-hero::after { top: -5%; }
+  .ocnp-grid { gap: 10px; }
+  .ocnp-item:has(.product-thumb) { grid-column: 1 / -1; }
+}
+@container (width < 340px) {
+  .ocnp-grid { grid-template-columns: minmax(0,1fr); }
+}
+@container (width < 280px) {
+  .ocnp-art { display: none; }
+  .ocnp-meta { max-width: none; min-height: 0; }
+  .ocnp .ocnp-hero { padding: 14px; }
+}
