@@ -1,5 +1,7 @@
 # OCN: Акции
 
+[Версия 1.0.0](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_promotions.ocmod.zip`
+
 Отдельный модуль OpenCart для баннера на макете и страницы акции. Минимальная и проверенная версия OpenCart — 4.1.0.4. PHP от 8.1. OCN Kit включён в ZIP. Витрина работает без зависимости от AI Simple или jQuery.
 
 ## Установка

@@ -2,9 +2,9 @@
   "name": "OCN: Promotions",
   "description": "Акции магазина с условиями, сроками и товарами по действующим специальным ценам OpenCart.",
   "code": "ocn_promotions",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0",
   "author": "OCN",
-  "link": "",
+  "link": "https://github.com/ruOpenCart/ocn-promotions",
   "compatibility": {
     "opencart_min": "4.1.0.4",
     "opencart_tested": [
