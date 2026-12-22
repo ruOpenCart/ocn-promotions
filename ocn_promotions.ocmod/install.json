@@ -2,8 +2,8 @@
   "name": "OCN: Promotions",
   "description": "Акции магазина с условиями, сроками и товарами по действующим специальным ценам OpenCart.",
   "code": "ocn_promotions",
-  "version": "1.0.1-beta.1",
-  "ocn_schema": {"format": 1, "from": ["1.0.0"], "tables": []},
+  "version": "1.0.1-beta.2",
+  "ocn_schema": {"format": 1, "from": ["1.0.0", "1.0.1-beta.1"], "tables": []},
   "author": "OCN",
   "link": "https://github.com/ruOpenCart/ocn-promotions",
   "compatibility": {
@@ -14,6 +14,10 @@
     "php_min": "8.1"
   },
   "ocn": {
+    "notice": {
+      "ru-ru": "Изменения могут скрыть акции или показать устаревшие предложения.",
+      "en-gb": "Changes can hide promotions or show outdated offers."
+    },
     "release": {
       "repository": "ruOpenCart/ocn-promotions",
       "asset": "ocn_promotions.ocmod.zip"
