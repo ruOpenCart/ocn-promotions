@@ -10,7 +10,7 @@
 >
 > Changes can hide promotions or show outdated offers. Test the action on a test store first. Proceed on a live store only if you understand the consequences. Make an independent backup of the files and database before any destructive action.
 
-[Версия 1.0.0](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_promotions.ocmod.zip`
+[Версия 1.0.1](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_promotions.ocmod.zip`
 
 Отдельный модуль OpenCart для баннера на макете и страницы акции. Минимальная и проверенная версия OpenCart — 4.1.0.4. PHP от 8.1. OCN Kit включён в ZIP. Витрина работает без зависимости от AI Simple или jQuery.
 
